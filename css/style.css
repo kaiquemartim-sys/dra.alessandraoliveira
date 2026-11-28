@@ -1,0 +1,100 @@
+/* Mini site – Dra. Alessandra Oliveira */
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  background:linear-gradient(#f4e9e3 0 50%,#4a2514 50% 100%);
+  background-color:#4a2514;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- Página = flyer ---------- */
+.page{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  line-height:0;
+  margin:0 auto;
+  align-self:center;
+}
+
+.page img{
+  width:100%;
+  height:auto;
+  display:block;
+  position:relative;
+  z-index:1;
+}
+
+/* ---------- Áreas clicáveis invisíveis ---------- */
+.hit{
+  position:absolute;
+  z-index:2;
+  display:block;
+  border-radius:14px;
+  -webkit-tap-highlight-color:transparent;
+}
+.hit:focus-visible{
+  outline:3px solid #c9a24b;
+  outline-offset:2px;
+  background:rgba(201,162,75,.18);
+}
+
+/* Posições em % da imagem (941 x 1671) */
+.hit--logo     {left:42.0%; top:0.5%; width:53.1%; height:15.2%; }
+.hit--local    {left:27.8%; top:90.4%; width:44.6%; height:3.9%; border-radius:999px;}
+.hit--agendar  {left:7.4%; top:74.7%; width:85.2%; height:7.1%; border-radius:999px;}
+.hit--insta    {left:3.6%; top:83.7%; width:43.9%; height:5.0%; border-radius:999px;}
+.hit--whatsapp {left:51.8%; top:83.7%; width:45.0%; height:5.0%; border-radius:999px;}
+
+/* ---------- Telas mais altas que o flyer: estende as bordas ---------- */
+@media (max-aspect-ratio:9/16){
+  body{align-items:center; overflow:hidden; height:100vh; height:100dvh}
+  .page::before,
+  .page::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    height:100vh;
+    background-image:url("../assets/img/flyer.jpg");
+    background-repeat:no-repeat;
+    background-size:100% auto;
+    filter:blur(14px) brightness(.8);
+    z-index:0;
+    pointer-events:none;
+  }
+  .page::before{
+    bottom:calc(100% - 1px);
+    background-position:center top;
+    transform:scaleY(-1);
+    -webkit-mask-image:linear-gradient(to bottom,#000 25%,transparent);
+            mask-image:linear-gradient(to bottom,#000 25%,transparent);
+  }
+  .page::after{
+    top:calc(100% - 1px);
+    background-position:center bottom;
+    transform:scaleY(-1);
+    -webkit-mask-image:linear-gradient(to top,#000 25%,transparent);
+            mask-image:linear-gradient(to top,#000 25%,transparent);
+  }
+}
+
+/* ---------- Desktop: flyer centralizado com fundo suave ---------- */
+@media (min-width:700px){
+  html{
+    background:
+      radial-gradient(circle at 50% 0%,#6b3a22 0,#3f1f10 60%,#24100a 100%);
+  }
+  .page{box-shadow:0 20px 60px rgba(0,0,0,.45)}
+}
